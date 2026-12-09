@@ -22,7 +22,9 @@ A full-stack lead generation platform built around the US federal NPPES physicia
 
 ## What the System Does
 
-1. **Ingests** the free CMS NPPES bulk CSV (~8 million rows) into a PostgreSQL database, validating and normalising every field.
+The repository contains ingestion, scoring, enrichment and API code. External enrichment requires configured provider accounts, API access and valid credentials; provider coverage, successful execution and current dataset size are not guaranteed.
+
+1. **Ingests** the free CMS NPPES bulk CSV (~8 million rows) into a PostgreSQL database, applying validation and normalization rules to supported fields.
 2. **Scores** each physician 0–100 across four pillars (contact reachability, practice structure, NPI activity, and specialty fit).
 3. **Enriches** contact data by calling external APIs — PeopleDataLabs + Twilio for mobile phones, Hunter.io / ContactOut / FullEnrich for emails.
 4. **Populates a `leads` table** — a denormalised, query-optimised flat view containing only physicians who have at least one contact signal (email or phone). This is what the frontend reads.
@@ -376,7 +378,7 @@ cd backend
 pytest tests/ -v
 ```
 
-54 tests covering NPI Luhn validation, name normalisation, address validation, license validation, experience calculation, gender normalisation, and lead scoring.
+Test suites covering NPI Luhn validation, name normalisation, address validation, license validation, experience calculation, gender normalisation, and lead scoring.
 
 ---
 
