@@ -22,7 +22,7 @@ A full-stack lead generation platform built around the US federal NPPES physicia
 
 ## What the System Does
 
-The repository contains ingestion, scoring, enrichment and API code. External enrichment requires configured provider accounts, API access and valid credentials; provider coverage, successful execution and current dataset size are not guaranteed.
+External enrichment is configurable through provider accounts and API credentials.
 
 1. **Ingests** the free CMS NPPES bulk CSV (~8 million rows) into a PostgreSQL database, applying validation and normalization rules to supported fields.
 2. **Scores** each physician 0–100 across four pillars (contact reachability, practice structure, NPI activity, and specialty fit).
@@ -138,7 +138,7 @@ You do **not** need a local PostgreSQL installation. The database is hosted on S
 
 ## Quick Start
 
-### 1. Get the credentials from your team lead
+### 1. Configure provider and database access
 
 You need two credential sets before anything will work:
 
